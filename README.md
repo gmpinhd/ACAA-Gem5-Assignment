@@ -22,39 +22,45 @@ individual student taking the project. Let's proceed with the calculation:
 Now that we have calculated all parameters, we can proceed with the actual 
 implementation of the project.
 
-# Part 1  
-## Step 1  
+# Main Project: Part A  
+## Part A - Step 1  
 This step involves the installation of an Ubuntu Virtual Machine that 
 contains the simulators that we mentioned earlier. We are give the option 
 to install the VM through importing a pre-existing VM image or manually. 
 For the scope of this project, we decided to proceed with the image 
 import.  
-## Step 2  
+## Part A - Step 2  
 This step introduces us to the Gem5 Simulator and lets us experiment with 
-its basic functionalities.  
-### **Q1:** Attributes found in **starter_se.py**  
-CPU Type:  
-```python
-cpu_types = {
-    "atomic": (AtomicSimpleCPU, None, None, None),
-    "minor": (MinorCPU, devices.L1I, devices.L1D, devices.L2),
-    "hpi": (HPI.HPI, HPI.HPI_ICache, HPI.HPI_DCache, HPI.HPI_L2),
-    "o3": (
-        O3_ARM_v7a.O3_ARM_v7a_3,
-        O3_ARM_v7a.O3_ARM_v7a_ICache,
-        O3_ARM_v7a.O3_ARM_v7a_DCache,
-        O3_ARM_v7a.O3_ARM_v7aL2,
-    ),
-}
+its basic functionalities. To begin, we run the example **Hello World** 
+simulation using the CPU archetype **minor** and analyze the results.
+### [1] Attributes found in <starter_se.py> file.  
+| Attribute		| Value / Description 				|
+|-----------------------|:---------------------------------------------:|
+| CPU Type		|**SimpleMinorCPU**				|
+| CPU Clock Frequency	|**4 GHz**					|
+| CPU Cores		|**1**						|
+| CPU Voltage (V_DD)	|**1.2 V**					|
+| Memory Type & Capacity|**2 GiB DDR3 @ 800 MHz**			|
+| Cache Levels		|**L1** (Instruction), **L1** (Data), **L2**	|
+### [2] Verifying the attributes' validity through the <config.ini> and <config.json> files and extracting more simulation info.  
+#### a. Attribute Validity
+**CPU Type**  
+Found in \<config.ini\> (lines 68-74)
+```[system.cpu_cluster.cpus]
+type=BaseMinorCPU
+clk_domain=system.cpu_cluster.clk_domain
+cpu_id=0
+```  
+Found in \<config.json\> (lines 101-106)
+```"cpus": [
+    {
+        "type": "BaseMinorCPU",
+        "cxx_class": "gem5::MinorCPU",
+        "name": "cpus",
+        "path": "system.cpu_cluster.cpus"
 ```
-CPU Clock Frequency = **4 GHz**  
-CPU Cores = **1**  
-CPU Voltage (V~DD~) = **1.2V**  
-Memory Type & Capacity = **2 x 2GiB DDR3 @ 1600 MHz**  
-Cache Levels = **L1** (Instruction & Data), **L2**  
-### **Q2:**  
-### **Q3:**  
-#### **a.** We now execute our C program (sumRecursively.c) using two different 
-CPU types - MinorCPU and TimingSimpleCPU
-The simulation results can be found in the **/Results/sum_minor/stats.txt** 
-and **/Results/sum_timing_simple/stats.txt** files respectively.
+### [3]  
+#### a. We now execute our C program <sumRecursively.c> using two different CPU archetypes: MinorCPU and TimingSimpleCPU.  
+The simulation results can be found in the  
+`/Results/sum_minor/stats.txt` and  
+`/Results/sum_timing_simple/stats.txt` files respectively.
