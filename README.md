@@ -49,6 +49,7 @@ simulation using the CPU archetype **minor** and analyze the results.
 ### [Q2] Verifying the attributes' validity through the <config.ini> and <config.json> files and extracting more simulation info.  
 ### [Q2.a] Attribute Validity
 - **CPU Type**  
+
 Found in **\<config.ini\>** (lines 68-74)
 ```
 [system.cpu_cluster.cpus]
@@ -66,6 +67,7 @@ Found in **\<config.json\>** (lines 101-106)
         "path": "system.cpu_cluster.cpus"
 ```
 - **CPU Clock Frequency**  
+
 Found in **\<config.ini\>** (lines 60-66)
 ```
 [system.cpu_cluster.clk_domain]
@@ -98,6 +100,7 @@ see that our CPU has a clock period of 250 ticks (or **250 ps**), we can
 calculate the CPU's clock frequency as f = 1/T = 1/250\*10^-12 = 4\*10^9 Hz 
 = **4 GHz.**  
 - **CPU Core Count**  
+
 Found in **\<config.ini\>** (line 117)
 ```
 numThreads=1
@@ -128,6 +131,7 @@ Found in **\<config.json\>** (lines 91-100)
 }
 ```
 - **Memory Capacity**  
+
 Found in **\<config.ini\>** (lines 23-24)
 ```
 mem_ranges=0:2147483648
@@ -144,6 +148,7 @@ addresses inside the memory, with each address corresponding to 1 Byte
 calculate the memory capacity in GiB (2^30 B) as 2\^31/2\^30 = 
 2^1 = **2 GiB.**  
 - **Memory Clock Frequency**
+
 Found in **\<config.ini\>** (lines 1786-1801)
 ```
 tBURST=5000
@@ -168,6 +173,7 @@ Using the exact same formula that we used to calculate the CPU clock
 frequency, we conclude that the memory clock frequency is equal to 
 f = 1/T = 1/1250\*10^-12 = 800\*10^6 = **800 MHz.**  
 - **Cache Levels, Size & Associativity**  
+
 Level 1 Instruction Cache (L1I)  
 Found in **\<config.ini\>** (lines 1012-1045)
 ```
