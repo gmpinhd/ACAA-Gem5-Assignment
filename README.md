@@ -174,7 +174,7 @@ frequency, we conclude that the memory clock frequency is equal to
 f = 1/T = 1/1250\*10^-12 = 800\*10^6 = **800 MHz.**  
 - **Cache Levels, Size & Associativity**  
 
-Level 1 Instruction Cache (L1I)  
+	- **Level 1 Instruction Cache (L1I)**  
 Found in **\<config.ini\>** (lines 1012-1045)
 ```
 [system.cpu_cluster.cpus.icache]
@@ -191,7 +191,7 @@ Found in **\<config.json\>** (lines 91-100)
 "assoc": 3,
 "size": 49152
 ```
-Level 1 Data Cache (L1D)  
+	- **Level 1 Data Cache (L1D)**  
 Found in **\<config.ini\>** (lines 238-271)
 ```
 [system.cpu_cluster.cpus.dcache]
@@ -208,7 +208,7 @@ Found in **\<config.json\>** (lines 1916-2020)
 "assoc": 2,
 "size": 32768
 ```
-Level 2 Cache (L2)  
+	- **Level 2 Cache (L2)**  
 Found in **\<config.ini\>** (lines 1564-1597)
 ```
 [system.cpu_cluster.l2]
@@ -242,9 +242,7 @@ ARM assembly language contains complex instructions that have to be
 broken down into simpler ones in order to be executed. Therefore, while 
 the programmer sees a single assembly instruction, the CPU can exexute 
 multiple simpler instructions in its place.  
-### [Q2.d] How many times were L1D and L2 accessed? How could we calculate 
-the amount of cache accesses if they weren't being reported by the 
-simulator?  
+### [Q2.d] How many times were L1D and L2 accessed? How could we calculate the amount of cache accesses if they weren't being reported by the simulator?  
 Inside the same \<stats.txt\> file, we find that **L1D** was accessed 
 **2161** times, while **L2** was accessed **479** times.  
 To estimate cache accesses without the simulator, we could assume that 
