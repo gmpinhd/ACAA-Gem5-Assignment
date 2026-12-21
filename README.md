@@ -172,7 +172,8 @@ Found in **\<config.json\>** (lines 91-100)
 Using the exact same formula that we used to calculate the CPU clock 
 frequency, we conclude that the memory clock frequency is equal to 
 f = 1/T = 1/1250\*10^-12 = 800\*10^6 = **800 MHz.**  
-- **Cache Levels, Size & Associativity**  
+- **Cache Levels, Size & Associativity**
+
 	- **Level 1 Instruction Cache (L1I)**  
 Found in **\<config.ini\>** (lines 1012-1045)
 ```
@@ -189,7 +190,8 @@ Found in **\<config.json\>** (lines 91-100)
 "path": "system.cpu_cluster.cpus.icache",
 "assoc": 3,
 "size": 49152
-```  
+```
+
 	- **Level 1 Data Cache (L1D)**  
 Found in **\<config.ini\>** (lines 238-271)
 ```
@@ -206,7 +208,8 @@ Found in **\<config.json\>** (lines 1916-2020)
 "path": "system.cpu_cluster.cpus.dcache",
 "assoc": 2,
 "size": 32768
-```  
+```
+
 	- **Level 2 Cache (L2)**  
 Found in **\<config.ini\>** (lines 1564-1597)
 ```
